@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TALKORA — Offline Translator & Language Teacher</title>
+<meta name="description" content="TALKORA: offline translator for Android. Text, voice, camera, conversation, chat translate and lessons in 50+ languages. Made by JRBG Labs.">
+<meta property="og:title" content="TALKORA — Offline Translator">
+<meta property="og:description" content="Translate text, voice, photos and chats offline in 50+ languages. Learn with lessons, flashcards and pronunciation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230B1030'/%3E%3Cpath fill='%2300D1FF' d='M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04z'/%3E%3Cpath fill='%238B5CF6' d='M18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#070A14;--top:#0E1430;--surface:#111830;--surface2:#18213F;--stroke:#263257;--primary:#00D1FF;--accent:#8B5CF6;--pink:#E879F9;--text:#F1F5FF;--muted:#9AA6CA}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:linear-gradient(180deg,var(--top),var(--bg) 520px);line-height:1.55}
+  a{color:var(--primary)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{display:flex;align-items:center;gap:12px;padding:18px 0}
+  .brand{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.16em;font-size:20px;background:linear-gradient(90deg,var(--primary),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo{width:40px;height:40px;border-radius:12px;background:radial-gradient(circle at 30% 30%,#1B2350,#0B1030);display:grid;place-items:center;border:1px solid var(--stroke)}
+  .hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:36px 0 56px}
+  .hero-text{flex:1 1 420px}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,6vw,58px);line-height:1.05;margin:0 0 16px}
+  h1 span{background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:18px;color:#C9D2EE;margin:0 0 26px;max-width:540px}
+  .btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:18px;background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 12px 30px rgba(0,209,255,.25)}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .ghost{background:transparent;border:1px solid var(--stroke);box-shadow:none;color:var(--text)}
+  .meta{margin-top:12px;font-size:14px;color:var(--muted)}
+  .phone{flex:0 1 300px;margin:0 auto;border-radius:36px;padding:14px;background:#0B1022;border:1px solid var(--stroke);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  .screen{border-radius:26px;background:linear-gradient(180deg,#0E1430,#070A14);padding:18px 14px;display:flex;flex-direction:column;gap:10px;min-height:420px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--stroke);font-size:14px;font-weight:600}
+  .bub{max-width:85%;padding:10px 12px;border-radius:16px;font-size:14px}
+  .bub.a{background:linear-gradient(135deg,#3A2A6B,#231B45);border-top-left-radius:4px}
+  .bub.b{align-self:flex-end;background:linear-gradient(135deg,#0F4A66,#0B2C47);border-top-right-radius:4px}
+  .bub small{display:block;color:var(--primary);font-size:12px;margin-top:2px}
+  .bub em{display:block;color:var(--muted);font-style:normal;font-size:12px;margin-top:4px}
+  section{padding:44px 0}
+  h2{font-family:'Space Grotesk',sans-serif;font-size:30px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .card{background:linear-gradient(315deg,var(--surface),var(--surface2));border:1px solid var(--stroke);border-radius:20px;padding:20px}
+  .card h3{margin:12px 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(315deg,rgba(0,209,255,.2),rgba(139,92,246,.2))}
+  .ic svg{width:22px;height:22px;fill:none;stroke:var(--primary);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:8px;background:rgba(139,92,246,.25);color:#D9CCFF;margin-left:6px;vertical-align:middle}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  .tablebox{overflow-x:auto;border:1px solid var(--stroke);border-radius:20px;background:var(--surface)}
+  th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--stroke)}
+  th{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+  td.c,th.c{text-align:center}
+  tr:last-child td{border-bottom:none}
+  .yes{color:var(--primary);font-weight:700}
+  .no{color:#5C688C}
+  .price{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  ol.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--stroke);border-radius:18px;padding:16px}
+  ol.steps li::before{content:counter(s);flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff}
+  .two{display:flex;flex-wrap:wrap;gap:24px}
+  .two>div{flex:1 1 400px;min-width:0}
+  details{background:var(--surface);border:1px solid var(--stroke);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin:10px 0 0}
+  footer{padding:40px 0 60px;color:var(--muted);font-size:14px;text-align:center}
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24"><path fill="#00D1FF" d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04z"/><path fill="#8B5CF6" d="M18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+    </div>
+    <span class="brand">TALKORA</span>
+  </header>
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Talk to anyone.<br><span>Even offline.</span></h1>
+      <p class="lead">Translate text, voice, photos and your chats in 50+ languages — right on your phone, no internet needed. Then learn the language with lessons, flashcards and pronunciation practice.</p>
+      <a class="btn" id="dl" href="https://github.com/libraknows/talkora-download/releases/latest/download/TALKORA.apk">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download APK
+      </a>
+      <div class="meta" id="ver">Android 8.0+ · Free download · Made by JRBG Labs</div>
+    </div>
+
+    <div class="phone" aria-label="Example of a translated conversation in TALKORA" role="img">
+      <div class="screen">
+        <div class="row"><span>Tagalog</span><span style="color:var(--primary)">⇄</span><span>Japanese</span></div>
+        <div class="bub a">Magandang tanghali po!<em>Person A</em></div>
+        <div class="bub b">こんにちは！<small>konnichiwa!</small><em>Person B</em></div>
+        <div class="bub a">明日の夜、一緒にご飯を食べませんか？<small>ashita no yoru, issho ni gohan o tabemasen ka?</small><em>→ Gusto mo bang kumain tayo nang sabay bukas ng gabi?</em></div>
+        <div class="row" style="margin-top:auto"><span>🎤 Person A</span><span>🎤 Person B</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Everything you need to understand and be understood</h2>
+    <p class="sub">Works offline once you download a language pack (about 30 MB each).</p>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16M9 3v2M7 5c0 5 3 9 8 11M13 5c-1 5-4 9-9 11"/></svg></div><h3>Text translate</h3><p>Type anything and translate instantly, with auto language detection.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div><h3>Voice</h3><p>Speak, and TALKORA translates and reads it aloud. Slow-voice mode for learners.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3>Camera & Live</h3><p>Point at signs, menus and labels — see the translation on top, live.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3zM20 9v10l-4-3h-5"/></svg></div><h3>Talk mode</h3><p>Two people, two languages. Hands-free: it takes turns automatically.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Chat Translate <span class="tag">PRO</span></h3><p>Messages from Messenger, WhatsApp, Viber and more get translated in a floating bubble.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></div><h3>File translate <span class="tag">PRO</span></h3><p>Translate PDFs and photos of documents, page by page.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></div><h3>Learn</h3><p>Lessons, phrasebook, flashcards, quizzes, pronunciation scoring, streaks and badges.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 19c2-6 4-9 7-9s5 3 7 9"/><path d="M8 7h8"/></svg></div><h3>Pronunciation guide</h3><p>Romaji, pinyin and romanization under every Japanese, Chinese, Korean or other word.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Free vs PRO</h2>
+    <p class="sub">The translator is free. Unlock everything with a one-time payment — no subscription.</p>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Feature</th><th class="c">Free</th><th class="c">PRO</th></tr></thead>
+        <tbody>
+          <tr><td>Text, Voice, Camera photo, Talk mode</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>50+ offline languages, history & favorites</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Starter lessons (greetings, numbers, meeting people)</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Chat Translate + floating bubble + reply</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+          <tr><td>Live camera translate</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+          <tr><td>PDF & document translate</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+          <tr><td>All lessons, phrasebook (travel, work abroad, caregiver…) & writing charts</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+          <tr><td>Home screen widget, backup & restore</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>How to install</h2>
+      <p class="sub">TALKORA is installed directly (not from Play Store).</p>
+      <ol class="steps">
+        <li><span>Tap <b>Download APK</b> above.</span></li>
+        <li><span>Open the downloaded <b>TALKORA.apk</b>. If asked, allow <b>Install unknown apps</b> for your browser or file manager.</span></li>
+        <li><span>Tap <b>Install</b>, then <b>Open</b>.</span></li>
+        <li><span>Download the language packs you need (Settings › Offline language packs). After that, it works without internet.</span></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Get PRO <span class="price">₱499</span></h2>
+      <p class="sub">One-time payment, yours forever on your phone.</p>
+      <ol class="steps">
+        <li><span>In the app, open <b>Settings › Get TALKORA PRO</b>.</span></li>
+        <li><span>Scan the <b>GCash QR</b> shown there and pay ₱499. Screenshot the receipt.</span></li>
+        <li><span>Message the <b>JRBG LABS</b> Facebook page with the receipt and your <b>Device ID</b> (shown on the same screen).</span></li>
+        <li><span>Enter the <b>unlock code</b> you receive. Done!</span></li>
+      </ol>
+      <p style="margin-top:18px"><a class="btn ghost" id="fb" href="https://www.facebook.com/search/top?q=JRBG%20LABS">Message JRBG LABS on Facebook</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Does it really work without internet?</summary><p>Yes. Translation runs on your phone. You only need internet once to download each language pack. Voice recognition for some languages (like Tagalog) uses Google's voice service, which may need internet.</p></details>
+    <details><summary>Is Chat Translate safe?</summary><p>Messages are translated offline on your phone and are never saved or sent anywhere. You choose which apps it works with, and you can turn it off anytime.</p></details>
+    <details><summary>Android says "Restricted setting" when I turn on Chat Translate.</summary><p>Because the app is installed directly, Android asks for one extra step: open App info › ⋮ (top right) › Allow restricted settings, then turn it on again.</p></details>
+    <details><summary>Will I lose PRO if I update the app?</summary><p>No. Updates install over the old version and keep your PRO, progress and downloaded languages. Use Backup in Settings before changing phones.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">TALKORA · Made by JRBG Labs · Made in the Philippines</div>
+</footer>
+
+<script>
+  // Ipakita ang pinakabagong version mula sa GitHub Releases
+  fetch('https://api.github.com/repos/libraknows/talkora-download/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel) return;
+      var a = (rel.assets || []).find(function (x) { return /\.apk$/i.test(x.name); });
+      var size = a ? ' · ' + (a.size / 1048576).toFixed(0) + ' MB' : '';
+      var date = new Date(rel.published_at).toLocaleDateString('en-PH', { year: 'numeric', month: 'short', day: 'numeric' });
+      document.getElementById('ver').textContent = rel.name + size + ' · Updated ' + date + ' · Android 8.0+';
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
